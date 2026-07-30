@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grid Areas</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: sans-serif;
+        padding: 24px;
+        background-color: #f5f5f5;
+        min-height: 100vh;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 160px 1fr 160px;
+        grid-template-rows: 80px 1fr 60px;
+        grid-template-areas:
+          "header header header"
+          "sidebar contenido aside"
+          "footer footer footer";
+        gap: 16px;
+        min-height: 90vh;
+      }
+      /*Asignacion de areas*/
+      .header {
+        grid-area: header;
+      }
+      .sidebar {
+        grid-area: sidebar;
+      }
+      .contenido {
+        grid-area: contenido;
+      }
+      .aside {
+        grid-area: aside;
+      }
+      .footer {
+        grid-area: footer;
+      }
+
+      /*Estilos visuales*/
+      .header {
+        background-color: #1d3557;
+        color: white;
+        display: flex;
+        align-items: center;
+        padding: 0 24px;
+        border-radius: 8px;
+      }
+      .sidebar {
+        background-color: #457b9d;
+        color: white;
+        padding: 24px;
+        border-radius: 8px;
+      }
+      .contenido {
+        background-color: white;
+        padding: 24px;
+        border-radius: 8px;
+      }
+      .footer {
+        background-color: #1d3557;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+      }
+      .aside {
+        background-color: #e63946;
+        color: white;
+        display: flex;
+        justify-content: center;
+        padding-top: 24px;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <header class="header">Mi sitio web</header>
+      <aside class="sidebar">
+        <!--La etiqueta aside quiere decir que es una barra lateral-->
+        <p>Navegacion</p>
+      </aside>
+      <main class="contenido">
+        <h2>Contenido principal</h2>
+        <p>aquui va el contenido de la pagina</p>
+      </main>
+      <aside class="aside">Tercera columna</aside>
+      <footer class="footer">© 2026 Mi Sitio</footer>
+    </div>
+  </body>
+</html>
